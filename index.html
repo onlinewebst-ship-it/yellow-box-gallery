@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yellow Box Gallery — homepage concept</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --ink:#141110;
+    --ink-soft:#5b5450;
+    --paper:#f7f3ea;
+    --paper-2:#efe9db;
+    --line:#d8d0be;
+    --yellow:#f5c518;
+    --navy:#1c2a33;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:inherit;text-decoration:none}
+  .display{
+    font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    line-height:1.05;margin:0;
+  }
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .logo .box{width:26px;height:26px;background:var(--yellow);display:block}
+  .logo .word{font-weight:700;letter-spacing:.18em;font-size:15px;text-transform:uppercase;line-height:1}
+  .logo .sub{display:block;font-size:8.5px;letter-spacing:.34em;color:var(--ink-soft);margin-top:4px;font-weight:400}
+  nav{display:none;gap:18px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  nav a{padding:4px 0;border-bottom:1px solid transparent}
+  nav a:hover{border-bottom-color:var(--yellow)}
+  .hdr-cta{
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    background:var(--ink);color:var(--paper);padding:11px 16px;white-space:nowrap;
+  }
+  @media(min-width:860px){ nav{display:flex} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 10px}
+  .kicker{
+    display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    background:var(--yellow);color:var(--ink);padding:5px 10px;font-weight:700;margin-bottom:18px;
+  }
+  h1.display{font-size:clamp(28px,5.6vw,50px);letter-spacing:.02em;text-transform:none;line-height:1.03;font-weight:700}
+  h1.display em{font-style:normal;box-shadow:inset 0 -.22em 0 var(--yellow)}
+  .lede{color:var(--ink-soft);font-size:16px;max-width:52ch;margin:16px 0 22px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    padding:14px 20px;border:1.5px solid var(--ink);
+  }
+  .btn-fill{background:var(--ink);color:var(--paper)}
+  .btn-fill:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+  /* ---------- art blocks (illustrative, CSS only) ---------- */
+  .collage{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .collage .art:nth-child(1){grid-column:1 / -1}
+  .art{position:relative;background:#ddd;overflow:hidden;border:1px solid var(--line)}
+  .art::after{
+    content:attr(data-cap);
+    position:absolute;left:0;bottom:0;background:rgba(20,17,16,.82);color:#f7f3ea;
+    font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;
+  }
+  .a1{aspect-ratio:16/10;background:
+      radial-gradient(circle at 72% 28%, #e9a13b 0 22%, transparent 23%),
+      linear-gradient(160deg,#1c2a33 0 38%, #3f5d63 38% 62%, #8fa9a2 62% 100%)}
+  .a2{aspect-ratio:4/5;background:
+      linear-gradient(200deg, transparent 0 42%, #b9576f 42% 66%, transparent 66%),
+      repeating-linear-gradient(90deg,#efe4c9 0 14px,#e2d3b1 14px 28px)}
+  .a3{aspect-ratio:4/5;background:
+      radial-gradient(closest-side at 50% 42%, #d9cdb4 0 44%, transparent 45%),
+      conic-gradient(from 40deg at 50% 58%, #6d6b4f, #a8a382, #6d6b4f)}
+  .a3::before{content:"";position:absolute;left:50%;bottom:0;width:34%;height:26%;transform:translateX(-50%);
+      background:linear-gradient(#c8bfa6,#968c72);border-radius:6px 6px 0 0}
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+  h2{font-size:clamp(21px,3.4vw,29px);letter-spacing:.01em;margin:0 0 10px;line-height:1.15}
+  h3{font-size:15px;letter-spacing:.02em;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .muted{color:var(--ink-soft)}
+
+  /* shop categories */
+  .cats{display:grid;gap:12px;margin-top:22px}
+  @media(min-width:640px){ .cats{grid-template-columns:1fr 1fr} }
+  @media(min-width:900px){ .cats{grid-template-columns:repeat(4,1fr)} }
+  .cat{border:1px solid var(--line);background:#fffdf7;display:flex;flex-direction:column}
+  .cat .thumb{height:96px;border-bottom:1px solid var(--line);position:relative}
+  .cat .thumb .oneof{
+    position:absolute;top:8px;left:8px;background:var(--yellow);color:var(--ink);
+    font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 6px;
+  }
+  .t1{background:linear-gradient(150deg,#1c2a33 0 45%,#c8763f 45% 100%)}
+  .t2{background:conic-gradient(from 30deg at 60% 70%, #cfc6ad, #8d866c, #cfc6ad)}
+  .t3{background:repeating-linear-gradient(92deg,#a97a4e 0 9px,#8d5f3a 9px 18px)}
+  .t4{background:linear-gradient(170deg,#4b3a2c 0 50%,#7a5c40 50% 100%)}
+  .cat .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .cat h3{margin:0;font-size:14px}
+  .cat p{font-size:12.5px;color:var(--ink-soft);margin:0;flex:1}
+  .cat .from{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-weight:700;margin-top:8px}
+
+  /* furniture rule callout */
+  .rule{border-left:3px solid var(--yellow);background:var(--paper-2);padding:15px 18px;margin-top:18px}
+  .rule h3{margin:0 0 5px;font-size:14px}
+  .rule p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+
+  /* concept badge with page switch */
+  .concept-badge{position:fixed;right:14px;bottom:14px;z-index:99;display:flex;align-items:center;
+    background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+    font-weight:700;border:2px solid var(--yellow)}
+  .concept-badge span{padding:8px 11px;opacity:.75}
+  .concept-badge a{padding:8px 11px;border-left:1px solid #3b3634;color:var(--yellow)}
+  .concept-badge a:hover{background:var(--yellow);color:var(--ink)}
+
+  .two{display:grid;gap:14px}
+  @media(min-width:700px){ .two{grid-template-columns:1fr 1fr} }
+  .door{border:1.5px solid var(--ink);padding:22px;background:var(--paper)}
+  .door .tag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    background:var(--ink);color:var(--paper);padding:4px 8px;display:inline-block;margin-bottom:14px}
+  .door.hire .tag{background:var(--yellow);color:var(--ink)}
+  .door .price{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:10px 0 2px}
+  .door ul{margin:10px 0 0;padding-left:16px;font-size:14px;color:var(--ink-soft)}
+  .door li{margin-bottom:5px}
+
+  .pkgs{display:grid;gap:12px;margin-top:20px}
+  @media(min-width:640px){ .pkgs{grid-template-columns:1fr 1fr} }
+  @media(min-width:900px){ .pkgs{grid-template-columns:repeat(4,1fr)} }
+  .pkg{border-top:3px solid var(--yellow);background:var(--paper-2);padding:16px}
+  .pkg .n{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .pkg .amt{font-size:20px;font-weight:700;margin:6px 0 2px}
+  .pkg .per{font-size:11px;color:var(--ink-soft);margin-bottom:10px}
+  .pkg p{font-size:13px;margin:0;color:var(--ink-soft)}
+
+  .steps{display:grid;gap:14px;margin-top:18px;counter-reset:s}
+  @media(min-width:640px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:900px){ .steps{grid-template-columns:repeat(4,1fr)} }
+  .step{position:relative;padding-left:38px}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:0;width:26px;height:26px;background:var(--ink);color:var(--paper);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .step p{font-size:13.5px;color:var(--ink-soft);margin:0}
+
+  /* dark band */
+  .band{background:var(--navy);color:#f2ece0;border-top:0}
+  .band .eyebrow{color:#a8b6bd}
+  .band h2{color:#fff}
+  .band p{color:#cdd8db}
+  .band .btn{border-color:#f2ece0;color:#f2ece0}
+  .band .btn-fill{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .facts{display:grid;gap:16px;margin:22px 0 24px}
+  @media(min-width:700px){ .facts{grid-template-columns:repeat(3,1fr)} }
+  .fact .big{font-size:24px;font-weight:700;color:var(--yellow);letter-spacing:-.01em}
+  .fact p{font-size:13px;margin:2px 0 0}
+
+  /* studio / terms */
+  .terms{display:grid;gap:12px;margin-top:18px}
+  @media(min-width:760px){ .terms{grid-template-columns:repeat(3,1fr)} }
+  .term{border:1px solid var(--line);padding:18px;background:#fffdf7}
+  .term .big{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .term p{font-size:13.5px;color:var(--ink-soft);margin:4px 0 0}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:12.5px;color:var(--ink-soft)}
+  .fgrid{display:grid;gap:16px}
+  @media(min-width:700px){ .fgrid{grid-template-columns:2fr 1fr 1fr} }
+  .note{font-size:11px;color:#8a827c;margin-top:22px;border-top:1px dashed var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="box"></span>
+      <span>
+        <span class="word">Yellow Box</span>
+        <span class="sub">Gallery</span>
+      </span>
+    </div>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#hire">Hire</a>
+      <a href="#rooms">Room dressing</a>
+      <a href="#studio">Pat's work</a>
+      <a href="#artists">Artists</a>
+    </nav>
+    <a class="hdr-cta" href="#hire">Start a hire</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">North East Lincolnshire</span>
+    <h1 class="display">Art, furniture and objects with a history.<br><em>Live with it</em> before you buy it.</h1>
+    <p class="lede">Paintings, sculpture and pottery from makers across Lincolnshire and the Humber, alongside
+      upcycled furniture and antiques we have found, repaired and can tell you the story of. Buy any of it
+      outright, or hire it by the month and put the fees towards owning it.</p>
+    <div class="btns">
+      <a class="btn btn-fill" href="#shop">See what's in</a>
+      <a class="btn btn-ghost" href="#hire">Start a hire shortlist</a>
+    </div>
+
+    <div class="collage">
+      <div class="art a1" data-cap="Illustrative — placeholder artwork"></div>
+      <div class="art a2" data-cap="Illustrative"></div>
+      <div class="art a3" data-cap="Illustrative"></div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <p class="eyebrow">In the gallery and online</p>
+    <h2>Four kinds of thing, one shop.</h2>
+    <p class="muted" style="max-width:62ch">Some of it is by artists we represent, on consignment. Some of it
+      is Pat's own work. The rest is antiques, glass and objects that came out of a house clearance and went
+      back out with a better life. We are strongest on Hornsea and British studio ceramics, mid-century glass
+      and framed pictures — collected within twenty-five miles, sold to collectors anywhere. Every piece is
+      photographed, measured and described before it goes on the page, including what we don't know about it.</p>
+    <div class="cats">
+      <div class="cat">
+        <div class="thumb t1"><span class="oneof">1 of 1</span></div>
+        <div class="body">
+          <h3>Paintings &amp; prints</h3>
+          <p>Original work from makers across Lincolnshire and the Humber, framed pictures and small editions.</p>
+          <span class="from">From £95</span>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="thumb t2"><span class="oneof">1 of 1</span></div>
+        <div class="body">
+          <h3>Ceramics &amp; glass</h3>
+          <p>Hornsea, studio pottery and Wedgwood glass. Local supply, national collector base.</p>
+          <span class="from">From £20</span>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="thumb t3"><span class="oneof">1 of 1</span></div>
+        <div class="body">
+          <h3>Clocks &amp; metalware</h3>
+          <p>Clocks, brass and cast metal, priced honestly with whatever needs attention written down.</p>
+          <span class="from">From £25</span>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="thumb t4"><span class="oneof">1 of 1</span></div>
+        <div class="body">
+          <h3>Curiosities</h3>
+          <p>Phrenology heads, cast plaques, games, coins and the things that don't fit anywhere else.</p>
+          <span class="from">From £15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule">
+      <h3>Furniture, when it comes — and what we won't paint</h3>
+      <p>Painted, waxed and repaired, but only where the paint adds value. A maker's stamp, or an original
+        Ercol or G-Plan finish, stays bare: painting it takes 40 to 70 per cent off what it sells for. So the
+        furniture in this shop will be the water-damaged, the veneer-lifting and the 1970s pine — not good
+        mid-century that should be left alone. If we won't paint it, we'll tell you why.</p>
+    </div>
+    <p class="note">One-off pieces are marked 1 of 1 — when it's gone, it's gone. Furniture and antiques carry
+      a condition grade and full dimensions, so nobody drives over for a chair that won't fit in the car.</p>
+  </section>
+
+  <section id="hire">
+    <p class="eyebrow">Two ways to own it</p>
+    <h2>Same pieces. Buy, or hire and save.</h2>
+    <div class="two">
+      <div class="door">
+        <span class="tag">Buy</span>
+        <h3>It's yours, out the door this week</h3>
+        <p class="price">Priced on the page</p>
+        <p class="muted" style="font-size:13px">No "price on application". A pot, a painting and a chest of
+          drawers all show the number.</p>
+        <ul>
+          <li>Collection from the gallery, or local delivery quoted at checkout</li>
+          <li>Two-person delivery for furniture, with the measurements confirmed first</li>
+          <li>14 days to change your mind on anything bought online</li>
+        </ul>
+      </div>
+      <div class="door hire">
+        <span class="tag">Hire</span>
+        <h3>The same work, by the month</h3>
+        <p class="price">from £18 <span style="font-size:13px;font-weight:400;color:var(--ink-soft)">/ piece / month</span></p>
+        <p class="muted" style="font-size:13px">Half of every fee banks as credit against buying the piece.</p>
+        <ul>
+          <li>Swap for something else twice a year</li>
+          <li>Delivered and hung, collected when you're done</li>
+          <li>Three-month minimum, rolling after that</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <p class="eyebrow">For people dressing a space</p>
+    <h2>One price per room, not per picture.</h2>
+    <p class="muted" style="max-width:62ch">If you're staging a house or fitting out an office you don't want
+      a quote per artwork. Art, mirrors, ceramics and furniture chosen to your scheme — one van, one visit,
+      one invoice.</p>
+    <div class="pkgs">
+      <div class="pkg">
+        <div class="n">Room dressing</div>
+        <div class="amt">£650</div>
+        <div class="per">per property · 8 weeks</div>
+        <p>Art, mirrors, ceramics and furniture to your scheme, delivered and collected.</p>
+      </div>
+      <div class="pkg">
+        <div class="n">Walls only</div>
+        <div class="amt">£450</div>
+        <div class="per">per property · 8 weeks</div>
+        <p>10–14 pieces, hung to your scheme, collected when it sells.</p>
+      </div>
+      <div class="pkg">
+        <div class="n">Let-ready</div>
+        <div class="amt">£60</div>
+        <div class="per">per unit · per month</div>
+        <p>Serviced accommodation and HMOs. Ongoing, swapped on rotation.</p>
+      </div>
+      <div class="pkg">
+        <div class="n">Office starter</div>
+        <div class="amt">£180</div>
+        <div class="per">per month · 12 months</div>
+        <p>Six pieces for reception and meeting rooms, installed in a day.</p>
+      </div>
+    </div>
+    <p class="note">Illustrative for the concept — Woody sets the real numbers. Furniture hire is a proposal
+      for discussion, not yet part of the settled model.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">How hire works</p>
+    <h2>Four steps, done properly.</h2>
+    <div class="steps">
+      <div class="step"><h3>Build a shortlist</h3><p>Browse the hire catalogue with real prices and add pieces to a board. Send us the board.</p></div>
+      <div class="step"><h3>We check the walls</h3><p>Photos or a quick site visit, so nothing arrives too big for the space.</p></div>
+      <div class="step"><h3>Installed</h3><p>Delivered, hung and photographed for the condition report. One visit.</p></div>
+      <div class="step"><h3>Swap or buy</h3><p>Rotate on schedule, or use your accrued credit to buy it outright.</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">Stagers, developers, office managers</p>
+    <h2>Your walls are the first thing anyone notices.</h2>
+    <p style="max-width:58ch">Art is a business expense, not a capital purchase. It fills an empty room in
+      a photograph, it gives a reception a reason to look finished, and every piece on your wall carries
+      the name of a real local artist.</p>
+    <div class="facts">
+      <div class="fact"><div class="big">£0</div><p>No capital outlay. Monthly, off the books as an expense.</p></div>
+      <div class="fact"><div class="big">48h</div><p>From agreed package to installed — batched by postcode, one day a week per area.</p></div>
+      <div class="fact"><div class="big">100%</div><p>Made or found in Lincolnshire and the Humber.</p></div>
+    </div>
+    <a class="btn btn-fill" href="#">Request a package price</a>
+  </section>
+
+  <section id="studio">
+    <p class="eyebrow">From the workbench</p>
+    <h2>Some of it is made here, not just sold here.</h2>
+    <p class="muted" style="max-width:62ch">Pat paints, and Pat reworks furniture. That matters for two
+      reasons: the work on the wall is sometimes the person selling it to you, and every piece of furniture
+      has been in his hands before it goes on the floor — stripped, repaired, painted or waxed, and
+      photographed at each stage.</p>
+    <div class="terms">
+      <div class="term"><div class="big">1 of 1</div><p>Nothing is mass produced. The piece in the photograph is the piece you get.</p></div>
+      <div class="term"><div class="big">Repairs</div><p>Listed, not hidden. What was replaced, what was kept, what is original.</p></div>
+      <div class="term"><div class="big">Provenance</div><p>What we know, and an honest line about what we don't. No invented history.</p></div>
+    </div>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn btn-ghost" href="#shop">See Pat's work</a>
+    </div>
+  </section>
+
+  <section id="artists">
+    <p class="eyebrow">For artists</p>
+    <h2>Keep more of what you make.</h2>
+    <p class="muted" style="max-width:60ch">No joining fee, no listing fee, no exclusivity. We photograph
+      your work, give you a proper portfolio page, and put it in front of businesses that would never walk
+      into a gallery.</p>
+    <div class="terms">
+      <div class="term"><div class="big">25%</div><p>Commission on a sale. The platforms take 40–50%.</p></div>
+      <div class="term"><div class="big">50/50</div><p>Of every hire fee, while your work is out on loan.</p></div>
+      <div class="term"><div class="big">Yours</div><p>Copyright stays with you. Non-exclusive, always.</p></div>
+    </div>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn btn-fill" href="#">Apply to show with us</a>
+      <a class="btn btn-ghost" href="#">Read the artist terms</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fgrid">
+      <div>
+        <div class="logo" style="margin-bottom:10px">
+          <span class="box"></span>
+          <span><span class="word">Yellow Box</span><span class="sub">Gallery</span></span>
+        </div>
+        <p style="margin:0">Art, furniture and objects from Lincolnshire and the Humber.<br>
+          Buy it, or live with it first.</p>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;color:var(--ink);font-weight:700">Shop</p>
+        <p style="margin:0">Paintings · Ceramics &amp; glass<br>Clocks · Curiosities · Hire</p>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;color:var(--ink);font-weight:700">Contact</p>
+        <p style="margin:0">hello@yellowboxgallery.co.uk<br>Grimsby, North East Lincolnshire</p>
+      </div>
+    </div>
+    <p class="note">Homepage concept for yellowboxgallery.co.uk, prepared 4 December 2026. Artwork and
+      furniture shown are illustrative placeholder colour, not real pieces. Package prices are placeholders
+      for discussion.</p>
+  </footer>
+</div>
+
+<div class="concept-badge"><span>Concept · not the live site</span><a href="channels.html">Selling system →</a></div>
+</body>
+</html>

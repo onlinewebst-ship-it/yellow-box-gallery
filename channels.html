@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yellow Box Gallery — selling system concept</title>
+<style>
+  :root{
+    --ink:#141110;
+    --ink-soft:#5b5450;
+    --paper:#f7f3ea;
+    --paper-2:#efe9db;
+    --line:#d8d0be;
+    --yellow:#f5c518;
+    --navy:#1c2a33;
+    --good:#2f6b3c;
+    --warn:#8a5a00;
+    --stop:#8e2f2f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .display{font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.05;margin:0}
+
+  /* concept badge */
+  .concept-badge{
+    position:fixed;right:14px;bottom:14px;z-index:99;display:flex;align-items:center;
+    background:var(--ink);color:var(--paper);
+    font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+    border:2px solid var(--yellow);
+  }
+  .concept-badge span{padding:8px 11px;opacity:.75}
+  .concept-badge a{padding:8px 11px;border-left:1px solid #3b3634;color:var(--yellow)}
+  .concept-badge a:hover{background:var(--yellow);color:var(--ink)}
+
+  header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .logo .box{width:26px;height:26px;background:var(--yellow);display:block}
+  .logo .word{font-weight:700;letter-spacing:.18em;font-size:15px;text-transform:uppercase;line-height:1}
+  .logo .sub{display:block;font-size:8.5px;letter-spacing:.34em;color:var(--ink-soft);margin-top:4px;font-weight:400}
+  .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+
+  .hero{padding:34px 0 6px}
+  .kicker{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:var(--yellow);color:var(--ink);padding:5px 10px;font-weight:700;margin-bottom:18px}
+  h1{font-size:clamp(26px,5.2vw,44px);line-height:1.06;font-weight:700;margin:0;letter-spacing:-.01em}
+  h1 em{font-style:normal;box-shadow:inset 0 -.22em 0 var(--yellow)}
+  .lede{color:var(--ink-soft);max-width:60ch;margin:16px 0 0;font-size:16.5px}
+
+  h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:44px 0 6px;font-weight:700}
+  h2 span{display:inline-block;background:var(--ink);color:var(--paper);padding:3px 7px;margin-right:9px;font-size:11px}
+  h3{font-size:16px;margin:0 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--ink-soft)}
+
+  /* chain */
+  .chain{display:grid;gap:8px;margin-top:16px}
+  @media(min-width:760px){ .chain{grid-template-columns:repeat(4,1fr)} }
+  .node{border:1px solid var(--line);background:#fff;padding:14px;position:relative}
+  .node .n{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .node h3{margin:6px 0 4px;font-size:15px}
+  .node p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+  .mode{display:inline-block;margin-top:9px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:3px 6px;border:1px solid}
+  .mode-native{color:var(--good);border-color:var(--good)}
+  .mode-api{color:var(--navy);border-color:var(--navy)}
+  .mode-man{color:var(--warn);border-color:var(--warn)}
+  .node.master{border:2px solid var(--ink)}
+  .node.master::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--yellow)}
+
+  /* admin mock */
+  .screen{margin-top:16px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 0 var(--line)}
+  .screen .bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#e9e4d6;padding:9px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .dots{display:flex;gap:5px}
+  .dots i{width:8px;height:8px;background:#5c6b73;display:block;border-radius:50%}
+  .screen .body{display:grid;gap:0}
+  @media(min-width:820px){ .screen .body{grid-template-columns:1.15fr .85fr} }
+
+  .pane{padding:18px}
+  .pane + .pane{border-top:1px solid var(--line)}
+  @media(min-width:820px){ .pane + .pane{border-top:0;border-left:1px solid var(--line)} }
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+  .input{border:1px solid var(--line);background:var(--paper);padding:8px 10px;font-size:13.5px}
+  .row{display:grid;gap:10px}
+  @media(min-width:520px){ .row.two{grid-template-columns:1fr 1fr} .row.three{grid-template-columns:1fr 1fr 1fr} }
+  .flag{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:2px 5px;background:#fdf1c8;color:var(--warn);border:1px solid #e6cf8a;margin-left:6px}
+  .thumbs{display:flex;gap:6px;flex-wrap:wrap}
+  .thumbs i{width:52px;height:52px;background:linear-gradient(135deg,#dfd7c4,#c9bfa6);border:1px solid var(--line);display:block}
+  .thumbs i.add{background:var(--paper);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:18px;font-style:normal}
+
+  .ch{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .ch:last-of-type{border-bottom:0}
+  .ch .who{flex:1;min-width:0}
+  .ch .who b{display:block;font-size:13.5px}
+  .ch .who small{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+  .sw{width:34px;height:19px;border-radius:10px;background:#cfc7b4;position:relative;flex-shrink:0;margin-top:2px;transition:background .2s}
+  .sw::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:2px;left:2px;transition:left .2s}
+  .sw.on{background:var(--good)}
+  .sw.on::after{left:17px}
+  .sw.assisted{background:var(--yellow)}
+  .sw.assisted::after{left:17px}
+  .state{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:2px 5px;border:1px solid;white-space:nowrap}
+  .s-live{color:var(--good);border-color:var(--good)}
+  .s-draft{color:var(--warn);border-color:var(--warn)}
+  .s-sold{color:var(--stop);border-color:var(--stop)}
+  .s-none{color:var(--ink-soft);border-color:var(--line)}
+
+  .btn{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:11px 16px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+  .btn-fill{background:var(--ink);color:var(--paper)}
+  .btn-fill:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+  .btn-sm{padding:6px 10px;font-size:9.5px;border-width:1px}
+  .btn-sold{background:var(--stop);color:#fff;border-color:var(--stop)}
+  .btn-sold:hover{background:var(--ink);border-color:var(--ink)}
+  .publishbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 18px;background:var(--paper-2)}
+  .publishbar .hint{font-size:11.5px;color:var(--ink-soft)}
+
+  /* vinted paste box */
+  .paste{border:1px solid var(--line);background:var(--paper);padding:11px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;background:var(--paper-2)}
+  td.ch-name{font-weight:700;white-space:nowrap}
+  .tick{color:var(--good);font-weight:700}
+  .cross{color:var(--stop);font-weight:700}
+
+  .callout{border-left:3px solid var(--yellow);background:var(--paper-2);padding:15px 18px;margin-top:18px}
+  .callout.warn{border-left-color:var(--stop)}
+  .callout h4{margin:0 0 5px;font-size:14px}
+  .callout p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+
+  ol.steps{margin:14px 0 0;padding-left:20px}
+  ol.steps li{margin-bottom:10px;font-size:14px}
+  ol.steps b{display:block}
+
+  footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 60px;font-size:12px;color:var(--ink-soft)}
+  footer .brand{font-weight:700;color:var(--ink);letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">
+      <span class="box"></span>
+      <span>
+        <span class="word">Yellow Box</span>
+        <span class="sub">Gallery · Grimsby</span>
+      </span>
+    </div>
+    <span class="tag">Selling system · concept</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">One stock record · four channels</span>
+    <h1>Upload it once. Push it to eBay and Etsy. <em>Never sell the same pot twice.</em></h1>
+    <p class="lede">Every object is entered once, in one place, and that record is the truth. The shop, eBay
+      and Etsy are fed from it automatically. Vinted is not — Vinted has no public API, so it gets a
+      thirty-second assisted post instead of a lie on a slide.</p>
+  </section>
+
+  <h2><span>01</span>The chain</h2>
+  <div class="chain">
+    <div class="node master">
+      <div class="n">Master record</div>
+      <h3>Your shop</h3>
+      <p>WooCommerce on the gallery site. SKU, cost, price, condition, dimensions, photos, provenance.</p>
+      <span class="mode mode-native">Native</span>
+    </div>
+    <div class="node">
+      <div class="n">Channel 2</div>
+      <h3>eBay</h3>
+      <p>Listed through the Sell Inventory API by a connector. Price and stock stay aligned.</p>
+      <span class="mode mode-api">API</span>
+    </div>
+    <div class="node">
+      <div class="n">Channel 3</div>
+      <h3>Etsy</h3>
+      <p>Open API v3, seller app against Pat's own shop. Approved in minutes, no review queue.</p>
+      <span class="mode mode-api">API</span>
+    </div>
+    <div class="node">
+      <div class="n">Channel 4</div>
+      <h3>Vinted</h3>
+      <p>No public API for ordinary sellers. Listing text is prepared for a one-tap paste.</p>
+      <span class="mode mode-man">Assisted</span>
+    </div>
+  </div>
+
+  <h2><span>02</span>What the upload screen looks like</h2>
+  <p class="muted">The left pane is the object. The right pane is where it goes. Cost is a required field, not
+    an optional one — no cost, no margin scheme, and VAT lands on the whole selling price instead of the
+    margin.</p>
+
+  <div class="screen">
+    <div class="bar-top">
+      <span>Add item · Yellow Box Gallery admin</span>
+      <span class="dots"><i></i><i></i><i></i></span>
+    </div>
+    <div class="body">
+
+      <div class="pane">
+        <div class="field">
+          <label>SKU <span class="flag">from stock book</span></label>
+          <div class="input mono">AV-0009</div>
+        </div>
+        <div class="field">
+          <label>Title</label>
+          <div class="input">Wedgwood glass bird, King's Lynn mottled — cranberry</div>
+        </div>
+        <div class="row two">
+          <div class="field">
+            <label>Category</label>
+            <div class="input">Ceramics &amp; glass › Wedgwood</div>
+          </div>
+          <div class="field">
+            <label>Condition</label>
+            <div class="input">Good — etched mark, no chips</div>
+          </div>
+        </div>
+        <div class="row three">
+          <div class="field">
+            <label>Cost</label>
+            <div class="input">£12.00</div>
+          </div>
+          <div class="field">
+            <label>Shop price</label>
+            <div class="input">£48.00</div>
+          </div>
+          <div class="field">
+            <label>Quantity</label>
+            <div class="input">1 · one of one</div>
+          </div>
+        </div>
+        <div class="row three">
+          <div class="field">
+            <label>Height / width / depth</label>
+            <div class="input">14 × 9 × 7 cm</div>
+          </div>
+          <div class="field">
+            <label>Weight (packed)</label>
+            <div class="input">0.4 kg</div>
+          </div>
+          <div class="field">
+            <label>Hire fee</label>
+            <div class="input">£8 / month</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Photos</label>
+          <div class="thumbs"><i></i><i></i><i></i><i></i><i class="add">+</i></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Provenance &amp; notes</label>
+          <div class="input">Etched WEDGWOOD / ENGLAND to base. Beaks and crests checked, no chips.
+            King's Lynn range, Stennett-Willson, from 1969.</div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="field" style="margin-bottom:6px"><label>Publish to</label></div>
+
+        <div class="ch">
+          <div class="sw on"></div>
+          <div class="who"><b>Your shop</b><small>Live at yellowboxgallery.co.uk · ceramics &amp; glass</small></div>
+          <span class="state s-live" data-shop>Live</span>
+        </div>
+
+        <div class="ch">
+          <div class="sw on"></div>
+          <div class="who"><b>eBay</b><small>Category mapped · policies applied · 4 photos</small></div>
+          <span class="state s-draft" data-ebay>Ready</span>
+        </div>
+
+        <div class="ch">
+          <div class="sw on"></div>
+          <div class="who"><b>Etsy</b><small>Shipping profile: small ceramics · renewed every 4 months</small></div>
+          <span class="state s-draft" data-etsy>Ready</span>
+        </div>
+
+        <div class="ch">
+          <div class="sw assisted"></div>
+          <div class="who"><b>Vinted</b><small>Text prepared — paste into the app, about 30 seconds</small></div>
+          <span class="state s-none">Assisted</span>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="paste" id="vinted-text">Wedgwood glass bird — King's Lynn, cranberry
+
+Mottled cranberry glass bird, 14cm tall. Etched Wedgwood England mark to the base. King's Lynn range, designed by Ronald Stennett-Willson from 1969.
+
+No chips to beak or crest. One of four, sold singly.
+
+£48 — from a smoke-free home, posted in a boxed parcel.</div>
+          <div style="margin-top:8px"><button class="btn btn-sm" id="copybtn">Copy listing text</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="publishbar">
+      <button class="btn btn-fill">Publish to 3 channels</button>
+      <span class="hint">One click, three listings, one place to edit them afterwards.</span>
+    </div>
+  </div>
+
+  <h2><span>03</span>Sold once, gone everywhere</h2>
+  <p class="muted">This is the failure that actually costs money: two people buy one ashtray. The record goes
+    to sold once, and every channel is told in the same minute.</p>
+
+  <div class="screen">
+    <div class="bar-top"><span>AV-0003 · brass novelty ashtray</span><span class="mono" style="letter-spacing:.05em">£59.00</span></div>
+    <div class="body">
+      <div class="pane">
+        <div class="ch"><div class="sw on" data-sw="shop"></div><div class="who"><b>Your shop</b><small>Stock: 1 available</small></div><span class="state s-live" data-st="shop">Live</span></div>
+        <div class="ch"><div class="sw on" data-sw="ebay"></div><div class="who"><b>eBay</b><small>Item 327296232570 · listed by hand 16 Sep</small></div><span class="state s-live" data-st="ebay">Live</span></div>
+        <div class="ch"><div class="sw on" data-sw="etsy"></div><div class="who"><b>Etsy</b><small>Listing active</small></div><span class="state s-live" data-st="etsy">Live</span></div>
+        <div class="ch"><div class="sw assisted" data-sw="vinted"></div><div class="who"><b>Vinted</b><small>Assisted post — delisting is a human step</small></div><span class="state s-none" data-st="vinted">Assisted</span></div>
+      </div>
+      <div class="pane">
+        <p style="margin-top:0"><b>Mark sold</b></p>
+        <p class="muted" style="font-size:13px">Records the sale, the channel it came through, and the
+          margin for the VAT records — then closes the other channels.</p>
+        <button class="btn btn-sold" id="soldbtn">Mark as sold · shop</button>
+        <div id="soldlog" style="margin-top:14px;font-size:12.5px;color:var(--ink-soft)"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span>04</span>What each channel will and won't do</h2>
+  <table>
+    <thead>
+      <tr><th>Channel</th><th>How it connects</th><th>Automatic</th><th>Still manual</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ch-name">Your shop</td>
+        <td>WooCommerce</td>
+        <td><span class="tick">✓</span> Everything — it is the master record</td>
+        <td>Entering the item properly</td>
+      </tr>
+      <tr>
+        <td class="ch-name">eBay</td>
+        <td>Sell Inventory API, via a connector plugin</td>
+        <td><span class="tick">✓</span> Listing, price, quantity, orders, ended listings</td>
+        <td>One-off setup: developer account, business policies, inventory location, category mapping</td>
+      </tr>
+      <tr>
+        <td class="ch-name">Etsy</td>
+        <td>Open API v3 seller app</td>
+        <td><span class="tick">✓</span> Listing, stock, orders</td>
+        <td>Shipping profiles created first; listings renew every four months</td>
+      </tr>
+      <tr>
+        <td class="ch-name">Vinted</td>
+        <td>No public API for ordinary sellers</td>
+        <td><span class="cross">✗</span> Nothing. No CSV import in the UK either</td>
+        <td>The post itself, and the delist when it sells elsewhere</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <h4>The one that catches people out</h4>
+    <p>Listings created through eBay's Inventory API <b>cannot be edited in Seller Hub</b>. Every later
+      revision has to go through the API again. That is why this is built on a connector plugin rather than
+      a hand-rolled integration: the plugin keeps both ends editable, and Pat can still fix a typo in eBay
+      without raising a ticket.</p>
+  </div>
+
+  <div class="callout">
+    <h4>Why Vinted is assisted and not automatic</h4>
+    <p>Vinted's Pro Integrations API exists, but it is open only to allowlisted Vinted Pro businesses,
+      capped at 500 active items, and aimed at volume sellers. The UK app has no CSV import. So the honest
+      design is a prepared listing: title, description and price ready to paste, photos already cropped to
+      Vinted's aspect. Thirty seconds of human work beats six months of waiting to be allowlisted.</p>
+  </div>
+
+  <h2><span>05</span>Build order</h2>
+  <ol class="steps">
+    <li><b>One record per object, with cost mandatory</b> — WooCommerce, SKU = the stock book's AV number.
+      Publish is blocked until cost, dimensions and a photo are present, because that is the margin-scheme
+      record and it cannot be reconstructed later.</li>
+    <li><b>eBay connector</b> — developer account, business policies, inventory location, then the plugin.
+      Category mapping is the slow part, not the listing.</li>
+    <li><b>Etsy seller app</b> — approved in minutes against Pat's own shop, then shipping profiles.</li>
+    <li><b>Vinted assisted module</b> — a button and a well-written description. No API waiting room.</li>
+    <li><b>Load the stock</b> — the sixteen items already in the csv, as they are photographed and priced.</li>
+  </ol>
+
+  <p class="muted" style="margin-top:22px;font-size:13px">Placeholders: prices, dimensions and the £59 ashtray
+    listing are taken from the real stock book; the Wedgwood bird's cost is illustrative because that column
+    is still TO CONFIRM. Everything else on this page is a design proposal, not agreed scope.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">Yellow Box Gallery</span>
+    <p style="margin:6px 0 0">Concept drawn by Online Web Studio Ltd · December 2026. Not the live site.</p>
+  </div>
+</footer>
+
+<div class="concept-badge"><span>Concept · not the live site</span><a href="index.html">← Storefront</a></div>
+
+<script>
+(function(){
+  var copy=document.getElementById('copybtn');
+  if(copy){
+    copy.addEventListener('click',function(){
+      var t=document.getElementById('vinted-text').innerText;
+      navigator.clipboard.writeText(t).then(function(){
+        copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy listing text'},1600);
+      }).catch(function(){copy.textContent='Select the text and copy';});
+    });
+  }
+  var sold=document.getElementById('soldbtn'), log=document.getElementById('soldlog');
+  if(sold){
+    sold.addEventListener('click',function(){
+      if(sold.dataset.done) return;
+      sold.dataset.done='1';
+      sold.textContent='Sold · 12:31';
+      var steps=[['shop','Live','Live','s-sold'],['ebay','Live','Ended','s-sold'],['etsy','Live','Deactivated','s-sold'],['vinted','Assisted','Delist by hand','s-none']];
+      var i=0;
+      (function next(){
+        if(i>=steps.length){
+          log.innerHTML='<b style="color:var(--stop)">Sale recorded.</b> Margin £'+'—'+' written to the VAT log. '+
+            'Vinted still needs a human to delist it: that is the only loose end, and the one to check before closing up.';
+          return;
+        }
+        var s=steps[i++];
+        var sw=document.querySelector('[data-sw="'+s[0]+'"]'), st=document.querySelector('[data-st="'+s[0]+'"]');
+        if(sw) sw.classList.remove('on','assisted');
+        if(st){ st.textContent=s[2]; st.className='state '+s[3]; }
+        setTimeout(next,420);
+      })();
+    });
+  }
+})();
+</script>
+</body>
+</html>
