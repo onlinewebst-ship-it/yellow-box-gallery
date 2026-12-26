@@ -37,8 +37,10 @@ on every row, so the form enforces what the spreadsheet does not.
 
 ## Placeholders
 
-Prices, the £59 ashtray and the stock figures come from the real stock book. Artwork is illustrative CSS
-colour, not real pieces. The Wedgwood bird's cost is illustrative. Package prices are proposals.
+Prices, the £59 ashtray and the stock figures come from the real stock book. All photographs are
+**AI-generated illustrations** (FLUX, via Replicate), not photographs of real stock — generated to match the
+shop's actual lines: Hornsea and studio ceramics, mid-century glass, an oak clock, a phrenology head, the
+workbench, a staged room. Package prices are proposals.
 
 ---
 
